@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CNC 加工實驗室</title>
+<meta name="description" content="在瀏覽器裡改切削參數、產生 G 碼，看立式加工中心把零件切出來，並檢查負載、撞刀和過切。也能開啟自己的 .nc 檔。">
+<link rel="canonical" href="https://kungmengchien.uk/cnc-lab/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="CNC 加工實驗室">
+<meta property="og:description" content="改切削參數、產生 G 碼，看機台把零件切出來，檢查負載、撞刀和過切。也能開啟自己的 .nc 檔。">
+<meta property="og:url" content="https://kungmengchien.uk/cnc-lab/">
+<meta property="og:image" content="https://kungmengchien.uk/cnc-lab/og.png?v=20261228">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="立銑刀在鋁塊上銑出 CNC 三個字，下方寫著加工實驗室">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c6ea4'/%3E%3Cpath d='M12 5h8v13l-4 8-4-8z' fill='%23fff'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <h1>CNC 加工實驗室</h1>
+  <nav id="parts" aria-label="選擇零件"></nav>
+  <div class="links">
+    <button type="button" id="theme" class="quiet">深色</button>
+  </div>
+</header>
+<main>
+  <section class="stage" aria-label="加工畫面">
+    <div id="view"></div>
+    <div class="monitor" aria-label="機台監控">
+      <dl class="axes"><div><dt>X</dt><dd id="m-x"></dd></div><div><dt>Y</dt><dd id="m-y"></dd></div><div><dt>Z</dt><dd id="m-z"></dd></div></dl>
+      <dl class="state"><div><dt>S</dt><dd id="m-s"></dd></div><div><dt>F</dt><dd id="m-f"></dd></div><div class="ld"><dt>負載</dt><dd id="m-load"></dd></div></dl>
+      <div class="meter"><i id="m-bar"></i></div>
+      <p id="m-tool"></p>
+      <code id="m-line"></code>
+    </div>
+    <div class="viewbar">
+      <div class="seg" id="paint" role="radiogroup" aria-label="毛胚著色"></div>
+      <div class="seg" id="shots" role="group" aria-label="視角"></div>
+      <div class="seg" id="layers" role="group" aria-label="顯示"></div>
+    </div>
+    <p class="legend" id="legend" hidden><span class="over"></span>過切 0.1 mm<span class="fine"></span>符合<span class="left"></span>殘留 0.1 mm</p>
+    <div class="busy" id="busy" role="status" hidden>計算中</div>
+    <div class="drop" id="drop" hidden>放開就開啟這個 G 碼檔</div>
+  </section>
+  <section class="track" aria-label="播放">
+    <div class="transport">
+      <button type="button" id="play" class="primary">播放</button>
+      <button type="button" id="restart">重頭</button>
+      <button type="button" id="finish">看成品</button>
+      <label class="speed">速度 <select id="speed"></select></label>
+      <output id="clock"></output>
+    </div>
+    <canvas id="load" role="slider" tabindex="0" aria-label="加工時間，高度代表負載"></canvas>
+    <div id="strip" class="strip" aria-hidden="true"></div>
+  </section>
+  <aside class="panel">
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div id="body" role="tabpanel" tabindex="-1"></div>
+  </aside>
+</main>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
